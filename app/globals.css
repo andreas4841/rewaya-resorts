@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Outfit", sans-serif;
+
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f4f0e8;
+  --color-sand-200: #e8dfd0;
+  --color-sand-300: #d4c4a8;
+  --color-sand-400: #b8a07a;
+  --color-sand-500: #9a7f56;
+
+  --color-ocean-400: #2d8fa8;
+  --color-ocean-500: #1e7a94;
+  --color-ocean-600: #156780;
+  --color-ocean-700: #0e5268;
+
+  --color-gold-400: #c9a84c;
+  --color-gold-500: #b8932e;
+
+  --color-ink-900: #0f1a1f;
+  --color-ink-800: #1a2e36;
+  --color-ink-700: #263f4a;
+  --color-ink-600: #3a5a68;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-900 font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  ::selection {
+    @apply bg-ocean-500 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ocean-500;
+  }
+
+  * {
+    @apply border-sand-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-ocean {
+    background: linear-gradient(135deg, var(--color-ocean-400), var(--color-ocean-700));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 32px rgba(15, 26, 31, 0.24);
+  }
+
+  .glass-light {
+    background: rgba(250, 248, 244, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 24px rgba(15, 26, 31, 0.08);
+  }
+
+  .shadow-ocean {
+    box-shadow: 0 4px 24px rgba(30, 122, 148, 0.18), 0 1px 4px rgba(30, 122, 148, 0.12);
+  }
+
+  .shadow-ink {
+    box-shadow: 0 8px 40px rgba(15, 26, 31, 0.16), 0 2px 8px rgba(15, 26, 31, 0.08);
+  }
+}
